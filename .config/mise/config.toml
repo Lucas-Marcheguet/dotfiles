@@ -90,6 +90,8 @@ login_shell = "zsh"
 "~/.config/opencode/opencode.jsonc" = { source = "~/.dotfiles/agents/opencode.jsonc" }
 "~/.config/opencode/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "copy" }
 "~/.config/opencode/skills" = { source = "~/.dotfiles/agents/skills", mode = "copy" }
+# Key bindings. A copy, because OpenCode replaces the file when a setting changes.
+"~/.config/opencode/cli.json" = { source = "~/.dotfiles/agents/cli.json", mode = "copy" }
 
 [tasks.bootstrap]
 run = "bash ~/.dotfiles/scripts/configure.sh"
