@@ -23,6 +23,8 @@ delta = "latest"
 lazygit = "latest"
 # AI
 opencode = "latest"
+# specs and decisions. SARA publishes no binary: cargo compiles this pinned version.
+"cargo:sara-cli" = "0.12.8"
 # checks
 gitleaks = "latest"
 osv-scanner = "latest"
@@ -78,6 +80,9 @@ login_shell = "zsh"
 "~/.config/git/config" = { source = "~/.dotfiles/home/gitconfig" }
 "~/.config/git/ignore" = { source = "~/.dotfiles/home/gitignore" }
 "~/.config/starship.toml" = { source = "~/.dotfiles/home/starship.toml" }
+# `spec-init` prepares a project for specs and decisions, `adr-check` checks them.
+"~/.local/bin/spec-init" = { source = "~/.dotfiles/scripts/spec-init" }
+"~/.local/bin/adr-check" = { source = "~/.dotfiles/scripts/adr-check" }
 # AI: OpenCode. Skills are copied, so the ones already on the machine stay.
 "~/.config/opencode/opencode.jsonc" = { source = "~/.dotfiles/agents/opencode.jsonc" }
 "~/.config/opencode/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "copy" }

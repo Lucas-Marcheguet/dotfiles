@@ -89,6 +89,8 @@ I work in OpenCode. I install Claude Code only so that OpenCode can use my Claud
 | `excalidraw` (MCP) | Draws a diagram in my browser |
 | `gh stack` | Manages stacked pull requests |
 | `openspec` | Keeps the specs of a project and the changes to them |
+| `sara` | Links specs to the decisions that justify them, and finds broken links |
+| `adr-check` | Finds a spec without a header, or a decision that is not accepted |
 | `ruff` | Lints and formats Python |
 | `gitleaks` | Looks for secrets in the code |
 | `osv-scanner` | Looks for vulnerable dependencies |
@@ -138,13 +140,20 @@ In `<project>/.opencode/opencode.jsonc`, choose **which** skills are available. 
 
 For a feature or a behavior change, the agent uses [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) instead of the brainstorming and planning skills of Superpowers. It skips OpenSpec for a small fix.
 
-Set up each project once:
+Set up each project once, from its folder:
 
 ```bash
-openspec init --tools opencode --scope project
+spec-init
 ```
 
-This adds `openspec/` and the OpenSpec skills in `.agents/skills/`. Without `--scope project`, the skills go to `~/.agents/skills/` and every project on the machine gets them. The install turns OpenSpec's telemetry off.
+It adds `openspec/`, the OpenSpec skills in `.agents/skills/`, `docs/adr/` and `sara.toml`. It keeps the files that are there, so you can run it again. It runs `openspec init` with `--scope project`: without it, the skills go to `~/.agents/skills/` and every project on the machine gets them. The install turns OpenSpec's telemetry off.
+
+A decision that outlives its change gets an ADR in `docs/adr/`, in the short [MADR](https://adr.github.io/madr/) format. A spec names the decisions that justify it in its header. [SARA](https://github.com/cledouarec/sara) (Apache 2.0) follows these links. The agent creates an ADR as `proposed`, and I accept it. [`docs/adr/README.md`](templates/spec-project/docs/adr/README.md), added to each project, gives the formats.
+
+```bash
+sara check && adr-check
+sara query ADR-0001 --format mermaid
+```
 
 ### Plugins
 
