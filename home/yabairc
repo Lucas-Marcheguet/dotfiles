@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# yabai settings (macOS). Empty: yabai keeps its defaults.
+# Reference: https://github.com/asmvik/yabai/wiki/Configuration

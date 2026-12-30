@@ -1,0 +1,46 @@
+// OpenCode, same on every machine. The feature board in AGENTS.md is generated
+// from this file and from skills/: run scripts/board.py after a change.
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Pinned: a plugin is code that runs inside OpenCode.
+  // plugin superpowers: brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, finishing-a-development-branch, using-git-worktrees, writing-skills, diagnosing-superpowers, using-superpowers
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git#v7.1.0"],
+  // The last matching rule wins.
+  "permissions": [
+    // The agent commits, and pushes stacks with `gh stack`. It does not push with git, or merge.
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git -* push *", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr create *", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr merge *", "effect": "deny" },
+    { "action": "shell", "resource": "gh stack merge *", "effect": "deny" },
+    // `link` pushes any branch it is given. Pull requests of a stack stay drafts.
+    { "action": "shell", "resource": "gh stack link *", "effect": "deny" },
+    { "action": "shell", "resource": "gh stack submit *--open*", "effect": "deny" },
+    { "action": "shell", "resource": "gh pr ready *", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+    { "action": "read", "resource": "~/.ssh/*", "effect": "deny" },
+    // Off unless a project allows it in its .opencode/opencode.jsonc.
+    { "action": "skill", "resource": "impeccable", "effect": "deny" },
+    // A diagram of my code is not uploaded to excalidraw.com.
+    { "action": "excalidraw_export_to_excalidraw_url", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "*excalidraw-canvas share*", "effect": "deny" },
+    { "action": "shell", "resource": "*mcp-excalidraw-server share*", "effect": "deny" }
+  ],
+  "mcp": {
+    "servers": {
+      // mcp codegraph: where code is defined, who calls it, what it calls
+      "codegraph": { "type": "local", "command": ["codegraph", "serve", "--mcp"], "codemode": false },
+      // mcp playwright: drive a real browser: open a page, click, fill forms, take screenshots
+      "playwright": { "type": "local", "command": ["playwright-mcp", "--browser", "chromium"], "codemode": false },
+      // mcp excalidraw: draw in my browser, only when I ask. First load `unslop-visuel`, run `PORT=3031 EXPRESS_SERVER_URL=http://127.0.0.1:3031 excalidraw-canvas start`, and open that URL.
+      // Its 27 tools stay in code mode, so they are not all sent with every request.
+      "excalidraw": {
+        "type": "local",
+        "command": ["mcp-excalidraw-server"],
+        "environment": { "EXCALIDRAW_NO_AUTOSTART": "1", "EXPRESS_SERVER_URL": "http://127.0.0.1:3031" }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+# Everything installed on every machine. Graphical apps are in config.desktop.toml.
+
+[tools]
+# languages
+node = "24"
+python = "3.14"
+uv = "latest"
+rust = "stable"
+flutter = "latest"
+# shell
+starship = "latest"
+fzf = "latest"
+bat = "latest"
+ripgrep = "latest"
+fd = "latest"
+# git
+gh = "latest"
+delta = "latest"
+lazygit = "latest"
+# AI
+opencode = "latest"
+# checks
+gitleaks = "latest"
+osv-scanner = "latest"
+ruff = "latest"
+"npm:@colbymchenry/codegraph" = "latest"
+"npm:@playwright/mcp" = "latest"
+"npm:mcp-excalidraw-server" = "latest"
+# deployment
+"npm:firebase-tools" = "latest"
+"npm:vercel" = "latest"
+
+[bootstrap.macos]
+command_line_tools = true
+
+# Docker needs Colima running: start it now and at each login.
+[bootstrap.macos.launchd.agents.colima]
+program = "/opt/homebrew/bin/colima"
+args = ["start"]
+run_at_load = true
+environment = { PATH = "/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin" }
+
+[bootstrap.packages]
+"apt:git" = "latest"
+"apt:curl" = "latest"
+"apt:zsh" = "latest"
+"apt:zsh-autosuggestions" = "latest"
+"apt:zsh-syntax-highlighting" = "latest"
+"apt:build-essential" = "latest"
+# needed by flutter
+"apt:unzip" = "latest"
+"apt:xz-utils" = "latest"
+"apt:clang" = "latest"
+"apt:cmake" = "latest"
+"apt:ninja-build" = "latest"
+"apt:pkg-config" = "latest"
+"apt:libgtk-3-dev" = "latest"
+
+"brew:zsh-autosuggestions" = { os = "macos" }
+"brew:zsh-syntax-highlighting" = { os = "macos" }
+"brew:docker" = { os = "macos" }
+"brew:docker-compose" = { os = "macos" }
+"brew:colima" = { os = "macos" }
+
+[bootstrap.user]
+login_shell = "zsh"
+
+[dotfiles]
+"~/.zshrc" = { source = "~/.dotfiles/home/zshrc" }
+"~/.config/git/config" = { source = "~/.dotfiles/home/gitconfig" }
+"~/.config/git/ignore" = { source = "~/.dotfiles/home/gitignore" }
+"~/.config/starship.toml" = { source = "~/.dotfiles/home/starship.toml" }
+# AI: OpenCode. Skills are copied, so the ones already on the machine stay.
+"~/.config/opencode/opencode.jsonc" = { source = "~/.dotfiles/agents/opencode.jsonc" }
+"~/.config/opencode/AGENTS.md" = { source = "~/.dotfiles/agents/AGENTS.md", mode = "copy" }
+"~/.config/opencode/skills" = { source = "~/.dotfiles/agents/skills", mode = "copy" }
+
+[tasks.bootstrap]
+run = "bash ~/.dotfiles/scripts/configure.sh"

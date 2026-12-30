@@ -1,0 +1,20 @@
+{
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "defaultProfile": "{6f1c2d0a-6b0e-4d0f-9a53-0d07f11e5a01}",
+  "copyOnSelect": true,
+  "profiles": {
+    "defaults": { "padding": "8" },
+    "list": [
+      {
+        "guid": "{6f1c2d0a-6b0e-4d0f-9a53-0d07f11e5a01}",
+        "name": "Ubuntu (dotfiles)",
+        "commandline": "wsl.exe -d Ubuntu-26.04 --cd ~"
+      },
+      {
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "name": "Windows PowerShell",
+        "commandline": "powershell.exe"
+      }
+    ]
+  }
+}

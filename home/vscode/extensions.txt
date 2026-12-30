@@ -1,0 +1,7 @@
+anthropic.claude-code
+charliermarsh.ruff
+dart-code.flutter
+ms-python.python
+rust-lang.rust-analyzer
+sst-dev.opencode
+vue.volar

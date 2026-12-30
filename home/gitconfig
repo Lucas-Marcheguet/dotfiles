@@ -1,0 +1,28 @@
+# Name and email are written to ~/.gitconfig by the install, from the GitHub account.
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+# Replays a conflict resolution already made: a stack of branches is rebased often.
+[rerere]
+	enabled = true
+[merge]
+	conflictStyle = zdiff3
+[alias]
+	s = status --short --branch
+	d = diff
+	ds = diff --staged
+	c = commit
+	sw = switch
+	l = log --oneline --graph --decorate -20
+	last = show --stat HEAD
+	undo = reset --soft HEAD~1

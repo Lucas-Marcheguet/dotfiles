@@ -1,0 +1,6 @@
+# Ignored by git in every project.
+**/.claude/settings.local.json
+# snapshots written by the Playwright MCP server
+.playwright-mcp/
+# working files of the design-taste-frontend skill
+.taste-skill/

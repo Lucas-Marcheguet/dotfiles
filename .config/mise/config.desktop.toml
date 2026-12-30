@@ -1,0 +1,31 @@
+# Graphical apps, for Ubuntu and macOS desktops: selected with -E desktop.
+
+[env]
+# Tells scripts/configure.sh to set up the graphical apps.
+DOTFILES_DESKTOP = "1"
+
+# An app installed by hand is taken over, not replaced.
+[bootstrap.brew]
+adopt = true
+
+[bootstrap.packages]
+"snap:ghostty" = { classic = true }
+"snap:code" = { classic = true }
+"snap:bruno" = "latest"
+"brew-cask:ghostty" = { os = "macos" }
+"brew-cask:visual-studio-code" = { os = "macos" }
+"brew-cask:bruno" = { os = "macos" }
+# window manager and its shortcuts
+"brew:asmvik/formulae/yabai" = { os = "macos" }
+"brew:asmvik/formulae/skhd" = { os = "macos" }
+
+# ctrl+alt+t is a shortcut of ghostty itself: it must be running. Started at login, with no window.
+[bootstrap.macos.launchd.agents.ghostty]
+program = "/usr/bin/open"
+args = ["-g", "-a", "Ghostty", "--args", "--initial-window=false"]
+run_at_load = true
+
+[dotfiles]
+"~/.config/ghostty/config" = { source = "~/.dotfiles/home/ghostty" }
+"~/.config/yabai/yabairc" = { source = "~/.dotfiles/home/yabairc" }
+"~/.config/skhd/skhdrc" = { source = "~/.dotfiles/home/skhdrc" }

@@ -1,0 +1,5 @@
+window-padding-x = 8
+window-padding-y = 8
+copy-on-select = clipboard
+# macOS: opens the terminal from any app. Ubuntu uses a GNOME shortcut instead.
+keybind = global:ctrl+alt+t=new_window

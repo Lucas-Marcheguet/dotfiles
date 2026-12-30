@@ -1,0 +1,41 @@
+export PATH="$HOME/.local/bin:$PATH"
+[[ -d /opt/homebrew/bin ]] && export PATH="/opt/homebrew/bin:$PATH"
+
+HISTFILE=~/.zsh_history HISTSIZE=100000 SAVEHIST=100000
+setopt share_history hist_ignore_all_dups auto_cd
+
+command -v mise >/dev/null && eval "$(mise activate zsh)"
+
+# completion
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+command -v fzf >/dev/null && source <(fzf --zsh)
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# aliases
+command -v bat >/dev/null && alias cat='bat --paging=never'
+alias g=git lg=lazygit
+command -v docker >/dev/null && alias dockerapik='docker compose run --service-ports odoo bash'
+
+# installed by hand on some machines: set up only where they are
+if [[ -d $HOME/.bun ]]; then
+  export BUN_INSTALL="$HOME/.bun"
+  export PATH="$BUN_INSTALL/bin:$PATH"
+  [[ -s $BUN_INSTALL/_bun ]] && source "$BUN_INSTALL/_bun"
+fi
+[[ -d $HOME/Library/Android/sdk ]] && export ANDROID_HOME="$HOME/Library/Android/sdk"
+
+# no screen: the Playwright browser of OpenCode must not try to open a window
+[[ $OSTYPE == linux* && -z ${DISPLAY-}${WAYLAND_DISPLAY-} ]] && export PLAYWRIGHT_MCP_HEADLESS=true
+
+# machine-specific settings, never in the repo
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# must stay last
+for dir in /usr/share /opt/homebrew/share; do
+  for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    [[ -f $dir/$plugin/$plugin.zsh ]] && source $dir/$plugin/$plugin.zsh
+  done
+done
+unset dir plugin
