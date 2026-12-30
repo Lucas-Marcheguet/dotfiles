@@ -21,6 +21,23 @@ projects_folder() { mkdir -p "$HOME/projects"; }
 # Without ~/.gitconfig, `git config --global` (and `gh auth login`) write into the linked file of the repo.
 own_gitconfig() { touch "$HOME/.gitconfig"; }
 
+# The secrets hook of gitconfig needs Git 2.54: an older Git ignores it without a word.
+git_is_recent() { [ "$(printf '2.54\n%s\n' "$(git --version | awk '{print $3}')" | sort -V | head -n 1)" = 2.54 ]; }
+recent_git() {
+  git_is_recent && return 0
+  if [ "$(uname)" = Darwin ]; then
+    brew upgrade git || return 1
+  else
+    # Added only when needed: a second declaration of the same PPA would stop apt.
+    as_root add-apt-repository -y ppa:git-core/ppa &&
+      as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git || return 1
+  fi
+  hash -r
+  git_is_recent && return 0
+  echo "configure: $(git --version) is older than 2.54, commits are NOT checked for secrets" >&2
+  return 1
+}
+
 # The browser the Playwright MCP server drives. On Linux it also needs system libraries.
 browser() {
   if [ "$(uname)" = Linux ]; then
@@ -115,6 +132,7 @@ git_identity() {
 
 step "projects folder" projects_folder
 step "machine gitconfig" own_gitconfig
+step "git 2.54" recent_git
 step "claude code" claude_code
 step "codegraph" codegraph_private
 step "browser" browser
