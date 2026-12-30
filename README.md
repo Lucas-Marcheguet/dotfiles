@@ -88,6 +88,7 @@ I work in OpenCode. I install Claude Code only so that OpenCode can use my Claud
 | `playwright` (MCP) | Opens a page in a real browser, clicks and takes screenshots |
 | `excalidraw` (MCP) | Draws a diagram in my browser |
 | `gh stack` | Manages stacked pull requests |
+| `openspec` | Keeps the specs of a project and the changes to them |
 | `ruff` | Lints and formats Python |
 | `gitleaks` | Looks for secrets in the code |
 | `osv-scanner` | Looks for vulnerable dependencies |
@@ -133,9 +134,21 @@ In `<project>/.opencode/opencode.jsonc`, choose **which** skills are available. 
 
 `impeccable` stays off until a project allows it. Type `@<skill-name>` to load an available skill once.
 
+### Specs per project
+
+For a feature or a behavior change, the agent uses [OpenSpec](https://github.com/Fission-AI/OpenSpec) (MIT) instead of the brainstorming and planning skills of Superpowers. It skips OpenSpec for a small fix.
+
+Set up each project once:
+
+```bash
+openspec init --tools opencode --scope project
+```
+
+This adds `openspec/` and the OpenSpec skills in `.agents/skills/`. Without `--scope project`, the skills go to `~/.agents/skills/` and every project on the machine gets them. The install turns OpenSpec's telemetry off.
+
 ### Plugins
 
-OpenCode downloads [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT), which adds 15 workflow skills. [opencode.jsonc](agents/opencode.jsonc) pins its version and turns off `test-driven-development`, which forces a test first on every change. `tdd` does it on request.
+OpenCode downloads [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT), which adds 15 workflow skills. [opencode.jsonc](agents/opencode.jsonc) pins its version and turns off five of them. OpenSpec replaces `brainstorming`, `writing-plans`, `executing-plans` and `subagent-driven-development`. `test-driven-development` forces a test first on every change, and `tdd` does it on request.
 
 The OpenCode extension for VS Code runs this same OpenCode in a terminal, so it has the same skills, plugins and MCP servers. The Claude extension has its own.
 
@@ -197,7 +210,7 @@ These 14 skills and `technical-writing` come from pstack too, under the same lic
 
 ### Superpowers skills
 
-[Superpowers](https://github.com/obra/superpowers) by [Jesse Vincent](https://blog.fsck.com) and [Prime Radiant](https://primeradiant.com) provides these 15 skills (MIT). `test-driven-development` is turned off.
+[Superpowers](https://github.com/obra/superpowers) by [Jesse Vincent](https://blog.fsck.com) and [Prime Radiant](https://primeradiant.com) provides these 15 skills (MIT). [Plugins](#plugins) lists the ones that are turned off.
 
 [brainstorming](https://github.com/obra/superpowers/tree/v7.1.0/skills/brainstorming), [writing-plans](https://github.com/obra/superpowers/tree/v7.1.0/skills/writing-plans), [executing-plans](https://github.com/obra/superpowers/tree/v7.1.0/skills/executing-plans), [subagent-driven-development](https://github.com/obra/superpowers/tree/v7.1.0/skills/subagent-driven-development), [dispatching-parallel-agents](https://github.com/obra/superpowers/tree/v7.1.0/skills/dispatching-parallel-agents), [test-driven-development](https://github.com/obra/superpowers/tree/v7.1.0/skills/test-driven-development), [systematic-debugging](https://github.com/obra/superpowers/tree/v7.1.0/skills/systematic-debugging), [verification-before-completion](https://github.com/obra/superpowers/tree/v7.1.0/skills/verification-before-completion), [requesting-code-review](https://github.com/obra/superpowers/tree/v7.1.0/skills/requesting-code-review), [receiving-code-review](https://github.com/obra/superpowers/tree/v7.1.0/skills/receiving-code-review), [finishing-a-development-branch](https://github.com/obra/superpowers/tree/v7.1.0/skills/finishing-a-development-branch), [using-git-worktrees](https://github.com/obra/superpowers/tree/v7.1.0/skills/using-git-worktrees), [writing-skills](https://github.com/obra/superpowers/tree/v7.1.0/skills/writing-skills), [diagnosing-superpowers](https://github.com/obra/superpowers/tree/v7.1.0/skills/diagnosing-superpowers), [using-superpowers](https://github.com/obra/superpowers/tree/v7.1.0/skills/using-superpowers).
 
