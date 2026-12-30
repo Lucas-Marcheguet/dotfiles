@@ -32,7 +32,7 @@ jobs:
       - name: Tools answer in a new terminal
         run: |
           zsh -ic 'set -e
-            for t in node python3 uv cargo flutter bat rg fd fzf starship delta lazygit gh gitleaks osv-scanner ruff codegraph openspec sara spec-init adr-check playwright-mcp mcp-excalidraw-server excalidraw-canvas opencode claude firebase vercel; do command -v $t; done
+            for t in node python3 uv cargo flutter bat rg fd fzf starship delta lazygit gh gitleaks hk osv-scanner ruff codegraph openspec sara spec-init adr-check playwright-mcp mcp-excalidraw-server excalidraw-canvas opencode claude firebase vercel; do command -v $t; done
             test -d ~/projects
             test "$(openspec config get telemetry.enabled)" = false
             gh extension list | grep -q github/gh-stack

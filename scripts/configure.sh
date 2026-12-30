@@ -39,6 +39,10 @@ recent_git() {
   return 1
 }
 
+# hk runs the checks of a project that has a hk.pkl, and does nothing in the others.
+# It writes its hooks into ~/.gitconfig and needs Git 2.54.
+hk_hooks() { hk install --global --mise; }
+
 # The browser the Playwright MCP server drives. On Linux it also needs system libraries.
 browser() {
   if [ "$(uname)" = Linux ]; then
@@ -134,6 +138,7 @@ git_identity() {
 step "projects folder" projects_folder
 step "machine gitconfig" own_gitconfig
 step "git 2.54" recent_git
+step "hk hooks" hk_hooks
 step "claude code" claude_code
 step "codegraph" codegraph_private
 step "openspec" openspec_private
