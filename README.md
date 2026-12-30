@@ -237,7 +237,7 @@ These 14 skills and `technical-writing` come from pstack too, under the same lic
 | Graphical apps | `.config/mise/config.desktop.toml`, `windows/apps.json` |
 | Work machines only | `.config/mise/config.work.toml` |
 | zsh, git, starship, ghostty, vscode, yabai, skhd | `home/` |
-| Skills, instructions, permissions, MCP servers and plugins | `agents/` |
+| Skills, instructions, permissions, MCP servers, plugins and OpenCode key bindings | `agents/` |
 
 Never commit a secret. Put the settings of one machine in `~/.zshrc.local`. VS Code writes its settings into `home/vscode/settings.json`, so read that diff before you commit.
 
