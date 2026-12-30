@@ -1,5 +1,9 @@
 # Everything installed on every machine. Graphical apps are in config.desktop.toml.
 
+[settings]
+# A version is installed once it is a week old: time to spot a bad release.
+minimum_release_age = "7d"
+
 [tools]
 # languages
 node = "24"
