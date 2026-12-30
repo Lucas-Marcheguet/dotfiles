@@ -143,6 +143,7 @@ The OpenCode extension for VS Code runs this same OpenCode in a terminal, so it 
 
 - `agents/AGENTS.md` holds the agent's rules.
 - The agent commits without asking. For work in several parts, it creates a stack of branches with `gh stack` and opens draft pull requests.
+- A commit message is one line of 72 characters at most, with no `Co-Authored-By`.
 - Only I merge, and only I run `git push`. The agent pushes its stacks with `gh stack`.
 - OpenCode's blocks match the text of a command, so also protect `main` on GitHub.
 - After it changes a file, the agent replies in ASD-STE100 Simplified Technical English.
