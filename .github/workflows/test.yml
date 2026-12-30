@@ -32,7 +32,7 @@ jobs:
       - name: Tools answer in a new terminal
         run: |
           zsh -ic 'set -e
-            for t in node python3 uv cargo flutter bat rg fd fzf starship delta lazygit gh gitleaks hk osv-scanner ruff codegraph openspec sara spec-init adr-check playwright-mcp mcp-excalidraw-server excalidraw-canvas opencode claude firebase vercel; do command -v $t; done
+            for t in node python3 uv cargo flutter bat rg fd fzf starship delta lazygit gh gitleaks osv-scanner ruff codegraph openspec sara spec-init adr-check deps-check playwright-mcp mcp-excalidraw-server excalidraw-canvas opencode claude firebase vercel; do command -v $t; done
             test -d ~/projects
             test "$(openspec config get telemetry.enabled)" = false
             gh extension list | grep -q github/gh-stack
@@ -64,3 +64,11 @@ jobs:
             git add s.txt
             if git commit -qm "a fake secret"; then echo "the secret was committed"; exit 1; fi
             test "$(git rev-list --count HEAD)" = 1'
+      - name: A vulnerable dependency is found
+        run: |
+          zsh -ic 'set -e
+            cd "$(mktemp -d)"
+            deps-check
+            echo "jinja2==2.10" >requirements.txt
+            if deps-check; then echo "jinja2 2.10 passed"; exit 1; fi
+            deps-check | grep -q "jinja2 .* known"'

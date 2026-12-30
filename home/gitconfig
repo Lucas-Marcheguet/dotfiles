@@ -3,6 +3,10 @@
 [hook "secrets"]
 	event = pre-commit
 	command = gitleaks git --pre-commit --staged --redact
+# Lists the dependencies before a push, and stops it when one is malware.
+[hook "dependencies"]
+	event = pre-push
+	command = deps-check --push
 [init]
 	defaultBranch = main
 [pull]
