@@ -27,6 +27,7 @@ opencode = "latest"
 "cargo:sara-cli" = "0.12.8"
 # checks
 gitleaks = "latest"
+hk = "latest"
 osv-scanner = "latest"
 ruff = "latest"
 "npm:@colbymchenry/codegraph" = "latest"

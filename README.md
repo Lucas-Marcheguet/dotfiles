@@ -74,6 +74,8 @@ The install creates `~/projects`. An Intel Mac gets no Docker, zsh plugins, yaba
 
 Before each commit, gitleaks checks the staged changes for secrets. This needs Git 2.54. When Git is older, the install adds the `git-core` PPA on Ubuntu, or upgrades Homebrew's Git on macOS.
 
+The install also adds the [hk](https://hk.jdx.dev) hooks for all repositories. They run only in a project that has a `hk.pkl`.
+
 ## AI
 
 A skill tells the agent how to work. A tool returns facts. The agent and I use the same ones.
@@ -93,6 +95,7 @@ I work in OpenCode. I install Claude Code only so that OpenCode can use my Claud
 | `adr-check` | Finds a spec without a header, or a decision that is not accepted |
 | `ruff` | Lints and formats Python |
 | `gitleaks` | Looks for secrets in the code |
+| `hk` | Runs the checks of a project's `hk.pkl` at each commit |
 | `osv-scanner` | Looks for vulnerable dependencies |
 
 The install downloads Chromium for Playwright, a few hundred MB. Chromium runs headless on a machine with no screen.
