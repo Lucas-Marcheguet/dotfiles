@@ -21,6 +21,14 @@
 - In a description, say what changed, what you tested and with which command, and what you did not verify.
 - Write a description, then apply the `unslop` skill to it before you publish it.
 
+# Skills
+
+- Before a feature, a refactor or a bug with an unclear cause, use the `question` tool: propose 5 skills maximum, one reason each, multiple choice. Wait for the answer.
+- Load only the skills the user picks. If you need another one later, ask again.
+- Never ask for `git-commit`, `deslop`, `gh-stack` and `unslop`: the rules above already require them.
+- For a small fix or a question, load no other skill and do not ask.
+- This replaces the Superpowers rule that loads a skill at a 1% chance.
+
 # Replies after a change
 
 After you change a file, write your reply in ASD-STE100 Simplified Technical English:
@@ -63,8 +71,7 @@ Codegraph does not see Odoo inheritance (`_inherit`, XML views): in an Odoo proj
 <!-- board:start -->
 # Feature board
 
-Everything you can use here. To load a skill, use the skill tool or read
-`~/.config/opencode/skills/<name>/SKILL.md`.
+Everything you can use here. To load a skill, use the skill tool.
 
 ## MCP servers
 
@@ -80,7 +87,7 @@ Load their skills with the skill tool.
 
 ## Principles
 
-Before acting, load each one whose condition matches your task.
+Propose the ones that match, as the Skills section says.
 
 - `principle-attack-the-premise`: Apply when two or more fixes that share one premise have failed the same gate.
 - `principle-boundary-discipline`: Apply when wiring validation, error handling, or framework adapters.
@@ -108,7 +115,7 @@ Before acting, load each one whose condition matches your task.
 
 ## Skills for the task
 
-Load each one that matches your task, without being asked. A project may turn one off:
+Propose the ones that match, as the Skills section says. A project may turn one off:
 if the skill tool refuses it, continue without it.
 
 - `design-taste-frontend`: Design, build or critique distinctive websites, landing pages, product pages, portfolios and working web dashboards. Use for new frontend work, redesigns or generic AI-looking UI.
