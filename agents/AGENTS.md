@@ -1,6 +1,9 @@
 # How we work
 
 - Commit your work without asking. Use the `git-commit` skill.
+- Commit message: one line, 72 characters maximum. No body, no list, no `Co-Authored-By`.
+- Add one sentence of body only if the reason is not in the diff, the ADR or the pull request.
+- Keep the footers that carry a fact: `BREAKING CHANGE:`, `Refs: ADR-0007`.
 - For work in several parts, use the `gh-stack` skill. Create the stack before you write the code.
 - In a stack, you may rebase and push with `gh stack`. Never push to the main branch.
 - Open pull requests as drafts. Never merge: the user merges.

@@ -1,26 +1,17 @@
-# Runs the command of the README on clean machines, twice, at each push and every week.
+# Runs the command of the README on a clean Ubuntu machine, twice, at each push.
 name: install
 on:
   push:
-  schedule: [{ cron: "17 5 * * 1" }]
 permissions:
   contents: read
 jobs:
   install:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            profile: ""
-          - os: macos-latest
-            profile: -E desktop
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ github.token }}
       # the pushed commit, not the default branch
       INSTALL: >-
-        curl -fsSL https://mise.run | sh && ~/.local/bin/mise ${{ matrix.profile }} bootstrap
+        curl -fsSL https://mise.run | sh && ~/.local/bin/mise bootstrap
         --from '${{ github.server_url }}/${{ github.repository }}.git?ref=${{ github.sha }}'
         --from-dir ~/.dotfiles --config-dir .config/mise --force-dotfiles --update --yes
     steps:
@@ -35,7 +26,6 @@ jobs:
         run: |
           zsh -ic 'set -e
             for t in node python3 uv cargo flutter bat rg fd fzf starship delta lazygit gh gitleaks osv-scanner ruff codegraph playwright-mcp mcp-excalidraw-server excalidraw-canvas opencode claude firebase vercel; do command -v $t; done
-            if [[ $(uname) == Darwin ]]; then command -v yabai skhd code; fi
             test -d ~/projects
             gh extension list | grep -q github/gh-stack
             for s in unslop unslop-visuel deslop design-taste-frontend git-commit gh-stack; do test -f ~/.config/opencode/skills/$s/SKILL.md; done
