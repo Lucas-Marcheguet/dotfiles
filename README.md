@@ -6,6 +6,8 @@ The idea is to spend the least amount of time configuring my tools (which are al
 
 The same command installs and updates.
 
+Tools that mise installs from a version number wait one week after a release before they reach the machine.
+
 ### macOS
 
 ```bash
