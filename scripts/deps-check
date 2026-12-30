@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Lists the dependencies of the current project: version, known vulnerabilities, fixed version.
+
+    deps-check          fails on any vulnerability (for the agent and the CI)
+    deps-check --all    also lists every safe package of a big project
+    deps-check --push   what the git hook runs: fails only on malware
+
+osv-scanner finds the packages and the vulnerabilities. To accept a vulnerability, add it to
+osv-scanner.toml with a reason: https://google.github.io/osv-scanner/configuration/
+"""
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SHORT_LIST = 30  # above this many packages, the safe ones are only counted
+NO_PACKAGES = 128
+DONE = (0, 1, NO_PACKAGES)  # 1 means that it found vulnerabilities
+
+
+def number(version: str) -> tuple:
+    return tuple(int(part) for part in re.findall(r"\d+", version))
+
+
+def fixed_version(package: dict) -> str:
+    """The version that fixes everything, or an empty string when one problem has no fix."""
+    name, installed = package["package"]["name"], number(package["package"]["version"])
+    needed = []
+    for vulnerability in package["vulnerabilities"]:
+        fixes = [
+            event["fixed"]
+            for affected in vulnerability.get("affected", [])
+            if affected.get("package", {}).get("name", "").lower() == name.lower()
+            for versions in affected.get("ranges", [])
+            if versions["type"] != "GIT"
+            for event in versions["events"]
+            if "fixed" in event and number(event["fixed"]) > installed
+        ]
+        if not fixes:
+            return ""
+        needed.append(min(fixes, key=number))
+    return max(needed, key=number)
+
+
+def row(package: dict) -> tuple:
+    name, version = package["package"]["name"], package["package"]["version"]
+    groups = package.get("groups") or []
+    if not groups:
+        return name, version, "ok", ""
+    if is_malware(package):
+        return name, version, "MALWARE", "remove it"
+    worst = max(float(group["max_severity"] or 0) for group in groups)
+    severity = f", worst {worst}/10" if worst else ""
+    return name, version, f"{len(groups)} known{severity}", fixed_version(package) or "no fix yet"
+
+
+def is_malware(package: dict) -> bool:
+    return any(v["id"].startswith("MAL-") for v in package.get("vulnerabilities") or [])
+
+
+def osv_scanner(*options: str) -> subprocess.CompletedProcess:
+    command = ["osv-scanner", "scan", "source", "--recursive", "--all-packages", "--format", "json"]
+    return subprocess.run([*command, *options, "."], capture_output=True, text=True, check=False)
+
+
+def main() -> int:
+    push, everything = "--push" in sys.argv, "--all" in sys.argv
+    try:
+        scan = osv_scanner()
+        if scan.returncode not in DONE:
+            # A private or impossible package stops the search for indirect dependencies.
+            scan = osv_scanner("--no-resolve")
+            if scan.returncode in DONE:
+                print("deps-check: without a lockfile, indirect dependencies were NOT checked")
+    except FileNotFoundError:
+        print("deps-check: osv-scanner is not installed", file=sys.stderr)
+        return 1
+    if scan.returncode == NO_PACKAGES:
+        print("deps-check: no dependency file here")
+        return 0
+    # Without network, osv-scanner reports 0 vulnerabilities: its exit code is the only proof.
+    if scan.returncode not in DONE:
+        errors = [
+            line[:200] for line in scan.stderr.splitlines() if "rror" in line or "ailed" in line
+        ]
+        print(
+            "deps-check: INCOMPLETE SCAN, nothing is proven",
+            *errors[-3:],
+            sep="\n  ",
+            file=sys.stderr,
+        )
+        return 0 if push else 1
+
+    malware = vulnerable = 0
+    for result in json.loads(scan.stdout)["results"]:
+        packages = sorted(
+            result["packages"], key=lambda p: (not p.get("groups"), p["package"]["name"])
+        )
+        bad = [p for p in packages if p.get("groups")]
+        vulnerable += len(bad)
+        malware += sum(map(is_malware, bad))
+        shown = packages if everything or len(packages) <= SHORT_LIST else bad
+        rows = [("PACKAGE", "VERSION", "RESULT", "FIXED IN"), *map(row, shown)]
+        widths = [max(map(len, column)) for column in zip(*rows)]
+        source = Path(result["source"]["path"])
+        print(f"\n{source.relative_to(Path.cwd()) if Path.cwd() in source.parents else source}")
+        for line in rows if shown else []:
+            print("  " + "  ".join(cell.ljust(width) for cell, width in zip(line, widths)).rstrip())
+        if len(shown) < len(packages):
+            print(f"  {len(packages) - len(shown)} safe packages not listed: deps-check --all")
+
+    print(f"\ndeps-check: {vulnerable} vulnerable, {malware} malware")
+    return 1 if malware or (vulnerable and not push) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
