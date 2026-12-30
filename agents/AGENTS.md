@@ -21,6 +21,7 @@
 - Before `gh stack submit` or `gh stack push`, run `deps-check` and show its table: `gh stack` hides the one of the git hook. For a vulnerable package, propose the fixed version and wait.
 - In a description, say what changed, what you tested and with which command, and what you did not verify.
 - Write a description, then apply the `unslop` skill to it before you publish it.
+- End the description with a `## Dependencies` section: the whole output of `deps-check 2>&1` for that branch, unedited, in a code block.
 
 # Skills
 
