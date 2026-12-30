@@ -18,6 +18,7 @@
 - Open pull requests as drafts. Never merge: the user merges.
 - Outside a stack, the user pushes and opens the pull request.
 - After `gh stack submit --auto`, give each pull request its title and description with `gh pr edit`.
+- Before `gh stack submit` or `gh stack push`, run `deps-check` and show its table: `gh stack` hides the one of the git hook. For a vulnerable package, propose the fixed version and wait.
 - In a description, say what changed, what you tested and with which command, and what you did not verify.
 - Write a description, then apply the `unslop` skill to it before you publish it.
 
@@ -60,7 +61,7 @@ They give facts. Quote their result; never replace it with your own judgement.
 | To understand code: definition, callers, calls | `codegraph explore <question>`, `codegraph callers <symbol>` (run `codegraph init` once per project) |
 | To lint and format Python | `ruff check`, `ruff format` |
 | To look for secrets in the code | `gitleaks dir .` |
-| To look for vulnerable dependencies | `osv-scanner scan source --recursive .` |
+| To list the dependencies, their version and their vulnerabilities | `deps-check` |
 | To search text, to find files | `rg`, `fd` |
 | To check specs and decisions | `sara check`, `adr-check` |
 | To see what a decision justifies | `sara query ADR-0001 --format mermaid` |
