@@ -25,6 +25,16 @@ After you change a file, write your reply in ASD-STE100 Simplified Technical Eng
 - Write six sentences maximum in a paragraph.
 - Do not change code, commands, or file names.
 
+# Specs and decisions
+
+In a project with `docs/adr/`:
+
+- Write an ADR only if the decision outlives the change. `docs/adr/README.md` gives the format.
+- Create it as `proposed`: the user accepts it.
+- Never change the decision of an accepted ADR.
+- After you archive a change, add the header to every new spec.
+- Read `docs/adr/` before you explain a choice.
+
 # Tools
 
 They give facts. Quote their result; never replace it with your own judgement.
@@ -36,6 +46,9 @@ They give facts. Quote their result; never replace it with your own judgement.
 | To look for secrets in the code | `gitleaks dir .` |
 | To look for vulnerable dependencies | `osv-scanner scan source --recursive .` |
 | To search text, to find files | `rg`, `fd` |
+| To check specs and decisions | `sara check`, `adr-check` |
+| To see what a decision justifies | `sara query ADR-0001 --format mermaid` |
+| To prepare a project for specs and decisions, when the user asks | `spec-init` |
 
 Codegraph does not see Odoo inheritance (`_inherit`, XML views): in an Odoo project, search for those with `rg`.
 

@@ -1,0 +1,5 @@
+# `sara check` reads the decisions and the specs, and follows the links between them.
+model_schema = "docs/adr/sara-model.yaml"
+
+[repositories]
+paths = ["docs/adr", "openspec/specs"]

@@ -1,0 +1,54 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml"]
+# ///
+"""Fails when a spec has no header, or relies on a decision that is not accepted.
+
+Run it at the root of a project. `sara check` covers the links, and does not see
+a file without a header.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+
+def header(path: Path) -> dict:
+    match = re.match(r"---\n(.*?)\n---\n", path.read_text(encoding="utf-8"), re.DOTALL)
+    try:
+        loaded = yaml.safe_load(match[1]) if match else None
+    except yaml.YAMLError as error:
+        sys.exit(f"{path}: unreadable header: {error}")
+    return loaded if isinstance(loaded, dict) else {}
+
+
+def refs(value: str | list | None) -> list:
+    return [value] if isinstance(value, str) else value or []
+
+
+if not Path("openspec/specs").is_dir():
+    sys.exit("no openspec/specs here: run adr-check at the root of a project")
+
+adrs = {h["id"]: h for p in Path("docs/adr").glob("**/*.md") if (h := header(p)).get("id")}
+errors = [
+    f"{old} is still accepted, but {new} supersedes it: set it to superseded"
+    for new, fields in adrs.items()
+    if fields.get("status") == "accepted"
+    for old in refs(fields.get("supersedes"))
+    if adrs.get(old, {}).get("status") == "accepted"
+]
+for spec in sorted(Path("openspec/specs").glob("**/spec.md")):
+    fields = header(spec)
+    if fields.get("type") != "spec" or not fields.get("id"):
+        errors.append(f"{spec}: no header with `id` and `type: spec`")
+        continue
+    for ref in refs(fields.get("justified_by")):
+        status = adrs[ref].get("status") if ref in adrs else "missing"
+        if status != "accepted":
+            errors.append(f"{spec}: {ref} is {status}, not accepted")
+
+print("\n".join(errors) or "specs: every header is there, every decision holds")
+sys.exit(1 if errors else 0)

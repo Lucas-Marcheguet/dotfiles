@@ -1,0 +1,31 @@
+# Two types for SARA: decisions, and the specs they justify.
+item_types:
+- id: adr
+  display_name: ADR
+  prefix: ADR
+  id_format: '{prefix}-{seq:04}'
+  parent_types: []
+  fields:
+  - name: status
+    display_name: Status
+    field_type: !enum
+      values: [proposed, accepted, deprecated, superseded]
+    required: true
+    placeholder: proposed
+  allowed_targets:
+  - relation: supersedes
+    targets: [adr]
+- id: spec
+  display_name: Spec
+  prefix: SPEC
+  id_format: '{prefix}-{seq:04}'
+  parent_types: []
+  fields: []
+  allowed_targets:
+  - relation: justified_by
+    targets: [adr]
+relations:
+- {id: justified_by, display_name: Justified by, inverse: justifies, direction: upstream, primary: true}
+- {id: justifies, display_name: Justifies, inverse: justified_by, direction: downstream, primary: false}
+- {id: supersedes, display_name: Supersedes, inverse: superseded_by, direction: peer, primary: true}
+- {id: superseded_by, display_name: Superseded by, inverse: supersedes, direction: peer, primary: false}

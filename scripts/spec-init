@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Prepares the current project for specs (OpenSpec) and decisions (ADR, checked by SARA).
+# Safe to run again: it keeps the files that are there.
+set -euo pipefail
+template="$HOME/.dotfiles/templates/spec-project"
+
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+# Without `--scope project`, the OpenSpec skills are installed for every project of the machine.
+openspec init --tools opencode --scope project
+mkdir -p docs/adr openspec/specs
+for file in sara.toml docs/adr/README.md docs/adr/sara-model.yaml; do
+  [ -e "$file" ] || cp "$template/$file" "$file"
+done
+sara check
