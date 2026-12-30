@@ -30,11 +30,20 @@
     { "action": "external_directory", "resource": "~/.config/gh/*", "effect": "deny" },
     { "action": "read", "resource": "~/.config/gh/*", "effect": "deny" },
     // The agent commits, and pushes stacks with `gh stack`. It does not push with git, or merge.
-    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "*git push*", "effect": "deny" },
     { "action": "shell", "resource": "git -* push *", "effect": "deny" },
     { "action": "shell", "resource": "gh pr create *", "effect": "deny" },
-    { "action": "shell", "resource": "gh pr merge *", "effect": "deny" },
-    { "action": "shell", "resource": "gh stack merge *", "effect": "deny" },
+    { "action": "shell", "resource": "*gh pr merge*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh -* pr merge*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh stack merge*", "effect": "deny" },
+    // `gh api` only reads: each flag that writes could merge a pull request.
+    { "action": "shell", "resource": "*gh api* -X*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh api* --method*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh api* -f*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh api* -F*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh api* --field*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh api* --raw-field*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh api* --input*", "effect": "deny" },
     // `link` pushes any branch it is given. Pull requests of a stack stay drafts.
     { "action": "shell", "resource": "gh stack link *", "effect": "deny" },
     { "action": "shell", "resource": "gh stack submit *--open*", "effect": "deny" },
