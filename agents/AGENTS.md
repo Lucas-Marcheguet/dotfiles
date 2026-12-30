@@ -54,7 +54,7 @@ Everything you can use here. To load a skill, use the skill tool or read
 
 Load their skills with the skill tool.
 
-- `superpowers`: brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, finishing-a-development-branch, using-git-worktrees, writing-skills, diagnosing-superpowers, using-superpowers
+- `superpowers`: brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, finishing-a-development-branch, using-git-worktrees, writing-skills, diagnosing-superpowers, using-superpowers
 
 ## Principles
 
@@ -75,7 +75,6 @@ Before acting, load each one whose condition matches your task.
 - `principle-migrate-callers-then-delete-legacy-apis`: Apply when introducing a new internal API while old callers still exist.
 - `principle-minimize-reader-load`: Apply when reviewing or shaping code that's hard to trace.
 - `principle-model-the-domain`: Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.
-- `principle-never-block-on-the-human`: Apply when tempted to ask 'should I do X?' on reversible work.
 - `principle-outcome-oriented-execution`: Apply during planned rewrites and migrations with explicit phase boundaries.
 - `principle-prove-it-works`: Apply after completing a task, before declaring done.
 - `principle-redesign-from-first-principles`: Apply when integrating a new requirement into an existing design.
