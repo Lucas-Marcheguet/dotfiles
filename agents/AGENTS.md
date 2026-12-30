@@ -4,14 +4,22 @@
 - Commit message: one line, 72 characters maximum. No body, no list, no `Co-Authored-By`.
 - Add one sentence of body only if the reason is not in the diff, the ADR or the pull request.
 - Keep the footers that carry a fact: `BREAKING CHANGE:`, `Refs: ADR-0007`.
-- For work in several parts, use the `gh-stack` skill. Create the stack before you write the code.
-- In a stack, you may rebase and push with `gh stack`. Never push to the main branch.
-- Open pull requests as drafts. Never merge: the user merges.
-- Outside a stack, the user pushes and opens the pull request.
 - Technical decisions are the user's. When several options are reasonable, present them and wait.
 - Before you commit or report a code change as done, load the `deslop` skill and apply it to your diff.
 - For a feature or a behavior change, use OpenSpec. Never use the Superpowers brainstorming or planning skills. Skip OpenSpec for a small fix.
-- These rules win over any skill.
+- The rules of this file win over any skill.
+
+# Stacks and pull requests
+
+- For work in several parts, use the `gh-stack` skill. Create the stack before you write the code.
+- Put one part of the work in each branch and in its pull request.
+- Fix a change in the branch that owns it. Then run `gh stack rebase --upstack` and `gh stack push`.
+- In a stack, you may rebase and push with `gh stack`. Never push to the main branch.
+- Open pull requests as drafts. Never merge: the user merges.
+- Outside a stack, the user pushes and opens the pull request.
+- After `gh stack submit --auto`, give each pull request its title and description with `gh pr edit`.
+- In a description, say what changed, what you tested and with which command, and what you did not verify.
+- Write a description, then apply the `unslop` skill to it before you publish it.
 
 # Replies after a change
 
