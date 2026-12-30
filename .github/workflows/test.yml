@@ -18,6 +18,13 @@ jobs:
       - uses: actions/checkout@v6 # 6.0.3 or later clones SHA-256 repositories
       - name: Feature board is up to date
         run: python3 scripts/board.py --check
+      # The runner has a recent Git: go back to the one of Ubuntu, so the install has to upgrade it.
+      - name: Start from the Git of Ubuntu
+        run: |
+          . /etc/os-release
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --allow-downgrades "git/$VERSION_CODENAME-updates" "git-man/$VERSION_CODENAME-updates"
+          git --version
       - name: First install
         run: eval "$INSTALL"
       - name: Second run changes nothing
@@ -30,3 +37,18 @@ jobs:
             gh extension list | grep -q github/gh-stack
             for s in unslop unslop-visuel deslop design-taste-frontend git-commit gh-stack; do test -f ~/.config/opencode/skills/$s/SKILL.md; done
             test -x ~/.config/opencode/skills/impeccable/scripts/impeccable'
+      # A clean environment and a login shell: what VS Code loads before it runs git.
+      - name: A secret blocks the commit
+        run: |
+          env -i HOME="$HOME" TERM=xterm zsh -ilc 'set -e
+            cd "$(mktemp -d)"
+            git init -q
+            git config user.name ci
+            git config user.email ci@example.invalid
+            echo hello >a.txt
+            git add a.txt
+            git commit -qm "a normal commit passes"
+            printf "token = \"ghp_%s\"\n" "$(tr -dc A-Za-z0-9 </dev/urandom | head -c 36)" >s.txt
+            git add s.txt
+            if git commit -qm "a fake secret"; then echo "the secret was committed"; exit 1; fi
+            test "$(git rev-list --count HEAD)" = 1'

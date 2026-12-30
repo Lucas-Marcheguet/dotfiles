@@ -70,6 +70,8 @@ On macOS, ghostty starts at login with no window, so that ctrl + alt + t works.
 
 The install creates `~/projects`. An Intel Mac gets no Docker, zsh plugins, yabai or skhd, because mise can't install brew packages there.
 
+Before each commit, gitleaks checks the staged changes for secrets. This needs Git 2.54. When Git is older, the install adds the `git-core` PPA on Ubuntu, or upgrades Homebrew's Git on macOS.
+
 ## AI
 
 A skill tells the agent how to work. A tool returns facts. The agent and I use the same ones.

@@ -1,4 +1,8 @@
 # Name and email are written to ~/.gitconfig by the install, from the GitHub account.
+# Stops a commit that holds a secret. Needs Git 2.54: an older Git ignores this without a word.
+[hook "secrets"]
+	event = pre-commit
+	command = gitleaks git --pre-commit --staged --redact
 [init]
 	defaultBranch = main
 [pull]
