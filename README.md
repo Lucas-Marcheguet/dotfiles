@@ -123,7 +123,7 @@ In `<project>/AGENTS.md`, write **when** to load a skill. OpenCode reads this fi
 - Before you edit a file in `src/ui/`, load `impeccable`.
 ```
 
-In `<project>/.opencode/opencode.jsonc`, choose **which** skills are available. The project's rules override the global ones.
+In `<project>/.opencode/opencode.jsonc`, choose **which** skills are available. The project's rules override the global ones. The bans in the global `policies` stay: a project cannot override them.
 
 ```jsonc
 {
