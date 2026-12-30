@@ -10,6 +10,7 @@
 - Outside a stack, the user pushes and opens the pull request.
 - Technical decisions are the user's. When several options are reasonable, present them and wait.
 - Before you commit or report a code change as done, load the `deslop` skill and apply it to your diff.
+- For a feature or a behavior change, use OpenSpec. Never use the Superpowers brainstorming or planning skills. Skip OpenSpec for a small fix.
 - These rules win over any skill.
 
 # Replies after a change
@@ -54,7 +55,7 @@ Everything you can use here. To load a skill, use the skill tool or read
 
 Load their skills with the skill tool.
 
-- `superpowers`: brainstorming, writing-plans, executing-plans, subagent-driven-development, dispatching-parallel-agents, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, finishing-a-development-branch, using-git-worktrees, writing-skills, diagnosing-superpowers, using-superpowers
+- `superpowers`: dispatching-parallel-agents, systematic-debugging, verification-before-completion, requesting-code-review, receiving-code-review, finishing-a-development-branch, using-git-worktrees, writing-skills, diagnosing-superpowers, using-superpowers
 
 ## Principles
 

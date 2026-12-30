@@ -32,8 +32,9 @@ jobs:
       - name: Tools answer in a new terminal
         run: |
           zsh -ic 'set -e
-            for t in node python3 uv cargo flutter bat rg fd fzf starship delta lazygit gh gitleaks osv-scanner ruff codegraph playwright-mcp mcp-excalidraw-server excalidraw-canvas opencode claude firebase vercel; do command -v $t; done
+            for t in node python3 uv cargo flutter bat rg fd fzf starship delta lazygit gh gitleaks osv-scanner ruff codegraph openspec playwright-mcp mcp-excalidraw-server excalidraw-canvas opencode claude firebase vercel; do command -v $t; done
             test -d ~/projects
+            test "$(openspec config get telemetry.enabled)" = false
             gh extension list | grep -q github/gh-stack
             for s in unslop unslop-visuel deslop design-taste-frontend git-commit gh-stack; do test -f ~/.config/opencode/skills/$s/SKILL.md; done
             test -x ~/.config/opencode/skills/impeccable/scripts/impeccable'

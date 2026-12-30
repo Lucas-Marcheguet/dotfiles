@@ -15,6 +15,7 @@ claude_code() {
 }
 
 codegraph_private() { codegraph telemetry off >/dev/null; }
+openspec_private() { openspec config set telemetry.enabled false >/dev/null; }
 
 projects_folder() { mkdir -p "$HOME/projects"; }
 
@@ -135,6 +136,7 @@ step "machine gitconfig" own_gitconfig
 step "git 2.54" recent_git
 step "claude code" claude_code
 step "codegraph" codegraph_private
+step "openspec" openspec_private
 step "browser" browser
 step "docker" docker_engine
 if [ -n "${DOTFILES_DESKTOP:-}" ]; then
